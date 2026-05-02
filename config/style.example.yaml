@@ -4,8 +4,6 @@
 #   - ./.oi-problem-author.yaml inside a project/workspace
 # or set OPA_STYLE_CONFIG=/path/to/your/style.yaml.
 #
-# Keep private local paths and personal examples in your local copy only.
-
 output:
   # Where scripts/init_problem_package.py creates packages when --path is omitted.
   # Environment variable OPA_OUTPUT_ROOT overrides this for the script.
@@ -52,8 +50,8 @@ code_style:
     - "debug-only macros unless intentionally kept in the user's style"
     - "third-party template code unless explicitly selected"
   sample_sources:
-    # Optional private paths or notes for the local user. Do not commit filled values.
-    # - "~/private-oi-archive/accepted/example.cpp"
+    # Optional sample paths or notes for the local user.
+    # - "~/oi-archive/accepted/example.cpp"
     []
 
 editorial_style:

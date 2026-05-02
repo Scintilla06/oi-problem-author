@@ -341,7 +341,6 @@ When reporting back to the user, keep the summary concise, but include:
 
 ## Things To Avoid
 
-- committing private local paths, personal archive names, credentials, or user-specific style samples into the public skill repository
 - background-heavy statements
 - subtask-first design
 - vague constraints that do not justify the intended algorithm

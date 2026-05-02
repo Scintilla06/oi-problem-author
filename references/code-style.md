@@ -13,8 +13,6 @@ Use this priority order:
 3. style already present in the target package or repository
 4. the generic fallback defaults in this file
 
-Do not infer or mention private archive paths unless the user supplied them in the current private session or local config.
-
 ## Generic Fallback Defaults
 
 These defaults are intentionally neutral and portable.
@@ -92,5 +90,4 @@ When generating the standard solution or auxiliary solutions:
 - state which style source was used in `reports/design-brief.md` or `reports/std-audit.md` if style matters
 - follow local config over this fallback document
 - keep the code clean enough to compile as a contest submission
-- do not leak local paths, usernames, private sample file names, or credentials in comments or macros
 - if no local style config exists, use the generic fallback and mention that the output is not personalized

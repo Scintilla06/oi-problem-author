@@ -11,8 +11,6 @@ Look for a YAML config in this order:
 3. `~/.config/oi-problem-author/style.yaml`.
 4. If no config exists, use the generic defaults in `references/` and mention that no personal style config was found.
 
-Never require users to commit this local config to the public skill repository.
-
 ## Recommended Setup
 
 Users can start from:
@@ -22,19 +20,7 @@ mkdir -p ~/.config/oi-problem-author
 cp config/style.example.yaml ~/.config/oi-problem-author/style.yaml
 ```
 
-They should then edit their local copy and fill in their own code style, editorial style, output root, sample policy, and validation preferences.
-
-## Privacy Rules
-
-The public repository should not contain private local paths, cloud-drive names, personal archive file names, tokens, or institution-specific notes. If such details are useful, keep them in the local YAML config or provide them only inside the private agent session.
-
-When exporting, publishing, or committing the skill, scan for:
-
-- absolute home paths such as `/Users/...` or `/home/...`
-- cloud-drive or sync-provider account names
-- private repository names or local archive names
-- GitHub tokens, API keys, and passwords
-- personal school, company, or account identifiers unless intentionally public
+They should then edit their local copy and fill in their own code style, editorial style, output root, sample policy, and validation preferences. The example file is only a template; each user owns their local configuration.
 
 ## How Agents Should Apply Config
 
