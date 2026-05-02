@@ -1,197 +1,96 @@
-# User Code Style Reference
+# Configurable Code Style Reference
 
-This reference summarizes the user's C++ contest style from repeated high-confidence samples under the `OI` directory, with emphasis on 2023 material.
+This public reference defines how to use code style settings without embedding any one person's private files or habits. The generated C++ should follow the active user's local configuration first, then these generic defaults.
 
-## Sample Selection
+## Source Of Truth
 
-High-confidence sample pool:
+Before writing `solutions/std.cpp` or auxiliary solutions, look for the local style config described in `references/user-configuration.md`.
 
-- representative accepted solutions from the user's private archive
-- representative classroom or training solutions supplied by the user
-- recent C++17 solutions that consistently show the same contest-coding style
+Use this priority order:
 
-These files repeat the same macro vocabulary, I/O style, naming habits, and overall structure. That recurrence is strong evidence that the style is genuinely the user's.
+1. explicit instructions in the current conversation
+2. `code_style` in the local config file
+3. style already present in the target package or repository
+4. the generic fallback defaults in this file
 
-## Noise To Exclude
+Do not infer or mention private archive paths unless the user supplied them in the current private session or local config.
 
-Do not infer the user's style from these sources:
+## Generic Fallback Defaults
 
-- `grader.cpp`, `sample.cpp`, `template.cpp`, `fastio.cpp`
-- `gen.cpp`, `pai.cpp`, `brute.cpp`, `spj.cpp`, `checker.cpp`
-- directories named `source/<name>` containing many contestants' files
-- directories clearly labeled as official solutions,题解,标程,题库, libraries, or imported repos
-- old or third-party template collections
+These defaults are intentionally neutral and portable.
 
-In particular, some archived training directories contain clear noise sources such as:
+### Language
 
-- `source/...`
-- `题解_数据_标程/...`
-
-Use them only for package conventions, not for personal code style.
-
-## Stable Style Traits
-
-These are the safest defaults when generating code in the user's voice.
+Use C++17 unless the task environment or local config requires another standard.
 
 ### File Header
 
-Common header:
+A safe fallback header is:
 
 ```cpp
 #include <bits/stdc++.h>
 
 using namespace std;
-
-#define rep(i, s, e) for (int i = s; i <= e; ++i)
-#define drep(i, s, e) for (int i = s; i >= e; --i)
-#define file(a) freopen(#a".in", "r", stdin), freopen(#a".out", "w", stdout)
-#define pv(a) cout << #a << " = " << a << endl
-#define pa(a, l, r) cout << #a " : "; rep(_, l, r) cout << a[_] << ' '; cout << endl
 ```
 
-Notes:
+Add macros, aliases, pragmas, custom fast I/O, or namespace wrappers only when they are present in the user's configured style or clearly beneficial for the task.
 
-- `rep` and `drep` are the dominant loop macros.
-- `file(a)` appears often in local task files, but should only be used when file I/O is actually intended.
-- `pv` and `pa` are debug helpers; they often remain defined even when unused.
+### Input And Output
 
-### Input
-
-Most representative default:
-
-```cpp
-int read() {
-  int x = 0, f = 1; char c = getchar();
-  for (; c < '0' || c > '9'; c = getchar()) if (c == '-') f = -1;
-  for (; c >= '0' && c <= '9'; c = getchar()) x = x * 10 + c - 48;
-  return x * f;
-}
-```
-
-This is more characteristic than `cin` and should be the default unless interaction forbids it.
+Prefer the simplest correct I/O method. For ordinary static tasks, `cin` with `ios::sync_with_stdio(false); cin.tie(nullptr);` is acceptable. For heavy input, use a handwritten or buffered reader only if the configured style requests it or the constraints justify it. For interactive tasks, do not use buffered input/output patterns that can break flushing.
 
 ### Naming
 
-The naming style is terse and contest-oriented:
-
-- globals like `n`, `m`, `q`, `ans`, `tot`, `lst`
-- arrays like `a`, `b`, `f`, `g`, `pre`, `nxt`, `to`, `fail`
-- helper functions like `get`, `merge`, `solve`, `dfs`, `calc`, `ask`
-
-Prefer short names over descriptive enterprise-style names.
+Contest-style short names are acceptable for standard solutions, especially for common objects such as `n`, `m`, `q`, `ans`, `a`, `f`, `g`, `dfs`, and `solve`. If the local config specifies more descriptive names or a specific macro vocabulary, follow that instead.
 
 ### Layout
 
-Stable formatting traits:
+Generic fallback formatting:
 
 - brace on the same line
-- 2-space indentation is common
+- consistent indentation, defaulting to 2 spaces
 - blank lines between major logical blocks
-- low comment density
-- short helper functions placed near the first use domain
+- low comment density in submitted solutions
+- helper functions near the related algorithmic section
 
 ### Data Placement
 
-The user strongly prefers:
-
-- global arrays with `const int N = ...`
-- standalone helper functions
-- minimal class machinery
-- struct only when grouping a few related fields is clearly useful
+For contest solutions, global arrays and standalone helper functions are acceptable. Use structs or classes only when they make the implementation clearer. Do not introduce a large reusable template library unless the local config explicitly asks for it.
 
 ### STL Usage
 
-Common forms:
+Use standard containers directly. If the configured style prefers spaced template syntax such as `vector <int>` or compact syntax such as `vector<int>`, follow that preference consistently.
 
-- `vector <int> e[N];`
-- `vector <node> qry[N];`
-- `pair <int, int>` and similar old-school spaced template style
+## Optional Traits
 
-This is not mandatory on every line, but it is more in-character than very modern compact STL formatting.
+The following are style knobs, not mandatory defaults:
 
-## Common Helper Patterns
+- loop macros such as `rep` / `per`
+- `#define int long long`
+- `using i64 = long long;`
+- custom fast input namespace
+- GCC optimization pragmas
+- debug helper macros kept in submitted files
+- personal template snippets
 
-These helpers appear often enough to be considered stylistically natural:
+Use an optional trait only when it is configured, already present in the package, or clearly justified.
 
-- `cmax`, `cmin`
-- `inc`, `dec`, `mul`, `qpow`
-- DSU helpers `get`, `merge`
-- segment-tree aliases like `ls`, `rs`, `mid`
+## Things Not To Imitate By Default
 
-If the task needs modular arithmetic or a classical data structure, these helpers fit well.
+Avoid these unless the active user explicitly configured them:
 
-## Optional But Real Variants
-
-These occur repeatedly, but not often enough to be mandatory defaults.
-
-### `#define int long long`
-
-Used in several files, but clearly not universal.
-
-Rule:
-
-- use it only when the whole solution is arithmetic-heavy and benefits from the shorthand
-- otherwise prefer plain `int` with explicit `long long` or `i64` where needed
-
-### `signed main()`
-
-Appears sometimes, especially together with `#define int long long`.
-
-Rule:
-
-- acceptable, but not required
-
-### `namespace io`
-
-Appears in a few performance-critical files.
-
-Rule:
-
-- use only when plain `read()` is insufficient and the task genuinely needs faster buffered I/O
-
-### Optimization Pragmas
-
-Examples like:
-
-```cpp
-#pragma GCC optimize("Ofast")
-#pragma GCC optimize("unroll-loops")
-```
-
-Rule:
-
-- optional
-- use only on very heavy solutions, not by default
-
-### `using i64 = long long;`
-
-Appears occasionally.
-
-Rule:
-
-- fine when the file does not use `#define int long long`
-
-## Things Not To Imitate
-
-Avoid these unless the current target file already uses them:
-
-- old `register`, `re`, `il` style macros from older or imported files
-- overly generic template libraries
-- verbose comments explaining obvious code
-- heavy abstraction layers
-- STL-centric "clean architecture" style
-
-The user's characteristic style is compact, direct, and tuned for contest speed.
+- old or third-party template macros with unclear ownership
+- verbose debug output or local file redirection in final submissions
+- excessive comments explaining obvious code
+- heavy abstraction layers in short contest solutions
+- implementation style copied from unrelated official solutions or other contestants
 
 ## Code Generation Guidance
 
-When this skill writes the standard solution or auxiliary solutions:
+When generating the standard solution or auxiliary solutions:
 
-- start from the stable macro block unless the repo or task already enforces a different style
-- prefer the handwritten `read()`
-- keep the code terse and mostly comment-free
-- use globals and flat helper functions
-- keep naming short
-- do not force every optional quirk into every file
-
-A good generated solution should feel like the user's 2023 contest code, not like a generic modern C++ library.
+- state which style source was used in `reports/design-brief.md` or `reports/std-audit.md` if style matters
+- follow local config over this fallback document
+- keep the code clean enough to compile as a contest submission
+- do not leak local paths, usernames, private sample file names, or credentials in comments or macros
+- if no local style config exists, use the generic fallback and mention that the output is not personalized

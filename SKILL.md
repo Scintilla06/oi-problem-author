@@ -1,6 +1,6 @@
 ---
 name: oi-problem-author
-description: Generate full Chinese OI problem packages in formal NOIP / 联合省选 / NOI style from an idea, statement, or solution sketch. Use this when Codex should write a background-free Markdown statement, produce a C++ standard solution in the user's style, design alternative and wrong solutions, build at least 20 equal-weight test points, prepare distributed sample and helper files under down/, and fail closed unless the generated statement, editorial, and standard solution all match the locked input semantics and complexity.
+description: Generate full Chinese OI problem packages in formal NOIP / 联合省选 / NOI style from an idea, statement, or solution sketch. Use this when an agent should write a background-free Markdown statement, produce a C++ standard solution in the active user's configured style, design alternative and wrong solutions, build at least 20 equal-weight test points, prepare distributed sample and helper files under down/, and fail closed unless the generated statement, editorial, and standard solution all match the locked input semantics and complexity.
 ---
 
 # OI Problem Author
@@ -9,21 +9,30 @@ This skill turns an idea, statement, or solution sketch into a complete Chinese 
 
 ## Load These References
 
+- Always read `references/user-configuration.md` first. If a local style config exists, apply it as the highest-priority style/configuration layer after the current conversation.
 - Always read `references/problem-style.md` before drafting the statement or the data plan.
 - Always read `references/samples-and-interaction.md` before writing samples, attached sample files, distributed files, or any interactive / communication statement.
 - Read `references/layout.md` before creating a fresh package directory.
 - Read `references/formatting-examples.md` before drafting `problem.md` or `solution.md`.
-- Read `references/code-style.md` before writing the standard solution or any auxiliary solution in the user's style.
+- Read `references/code-style.md` before writing the standard solution or any auxiliary solution in the active user's configured style.
 - Read `references/editorial-style.md` before writing `solution.md`.
 - Read `references/validation.md` before finalizing the standard solution, constraints, or validation summary.
 
-## Default Output Root
+## User Configuration And Default Output Root
 
-If the user does not specify an output path, create the package under:
+This public skill is configurable. Before creating files, check for a local YAML config in the order documented by `references/user-configuration.md`:
+
+1. `OPA_STYLE_CONFIG`
+2. `.oi-problem-author.yaml` in the current workspace
+3. `~/.config/oi-problem-author/style.yaml`
+
+If a config exists, use it for `output.root`, `code_style`, `editorial_style`, `statement_style`, `scoring`, and `validation` preferences. If no config exists, use the generic defaults in this repository and mention that no personalized style config was found.
+
+If the user does not specify an output path and no config overrides it, create the package under:
 
 `~/oi-problem-packages/`
 
-Use `scripts/init_problem_package.py` to scaffold the package unless the target directory already exists and clearly follows the expected layout.
+Use `scripts/init_problem_package.py` to scaffold the package unless the target directory already exists and clearly follows the expected layout. The script also honors `OPA_OUTPUT_ROOT` as an output-root override.
 
 ## Default Positioning
 
@@ -94,6 +103,7 @@ If key details are missing, make the minimum reasonable assumptions needed to pr
 Before coding, pin down:
 
 - target contest flavor: `NOIP`, `联合省选`, or `NOI`
+- which local configuration file, if any, was loaded; record `none` if using generic defaults
 - problem type: static, construction, witness, optimization, SPJ, interactive, communication
 - exact mathematical model
 - English task short name used as the official data-file prefix
@@ -168,8 +178,8 @@ For the public `数据范围` section:
 
 ### 4. Write The Standard Solution
 
-- Default to C++17 unless the target environment clearly requires something else.
-- Follow only the stable style traits from `references/code-style.md`.
+- Default to C++17 unless the target environment or local config clearly requires something else.
+- Follow the active user's local `code_style` config when available; otherwise follow only the generic stable traits from `references/code-style.md`.
 - Write the clean contest solution, not a debug version.
 - If the user supplied a solution sketch or editorial, preserve its main algorithm and asymptotic target unless the user explicitly allows a redesign.
 - The standard solution must be the editorial algorithm itself.
@@ -207,7 +217,7 @@ Do not describe a non-standard solution only as `暴力` or `假做法`; explain
 
 ### 6. Scoring And Test-Point Design
 
-The user's target style is not subtask-based. Follow these rules:
+The default scoring style is not subtask-based unless the active user config or current request says otherwise. Follow these rules:
 
 - scoring is by test points only
 - use equal score per test point internally
@@ -291,7 +301,7 @@ The package is not finished until the score matrix matches the design closely en
 
 ### 10. Official Editorial Rules
 
-When the generated package includes `solution.md`, it should match `references/editorial-style.md`:
+When the generated package includes `solution.md`, it should match the active user's configured `editorial_style` when available, otherwise `references/editorial-style.md`:
 
 - default to short prose-led derivation rather than rigid `1. 2. 3.` sections
 - introduce notation directly with phrases like "设", "记", "考虑", "发现", "于是"
@@ -322,6 +332,7 @@ When reporting back to the user, keep the summary concise, but include:
 
 ## Strong Preferences
 
+- Prefer local user configuration over repository defaults for style choices, while preserving the validation and correctness rules.
 - Prefer formal, symbolic statements over narrative wrapping.
 - Prefer recent Chinese OI conventions over generic CP boilerplate.
 - Prefer more intentional wrong solutions rather than fewer.
@@ -330,6 +341,7 @@ When reporting back to the user, keep the summary concise, but include:
 
 ## Things To Avoid
 
+- committing private local paths, personal archive names, credentials, or user-specific style samples into the public skill repository
 - background-heavy statements
 - subtask-first design
 - vague constraints that do not justify the intended algorithm
@@ -338,7 +350,7 @@ When reporting back to the user, keep the summary concise, but include:
 - rigid numbered or bulleted editorial prose
 - package layouts that use `data/input`, `data/output`, or `reports/editorial.md`
 - checker or grader code that can be attacked through leaked state or undefined behavior
-- solutions written in a style clearly unlike the user's own 2023 code
+- solutions written in a style clearly unlike the active user's configured code style
 - claiming correctness or a score split without verification
 
 ## Mandatory Final Checks

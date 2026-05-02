@@ -28,7 +28,7 @@ When generating a statement:
 - always keep one small inline sample that can be explained by hand
 - also mirror that same sample as a distributed file under `down/`
 - attach more public sample files under `down/` and say exactly what each attached sample demonstrates
-- for the user's preferred style, default to at least three public sample groups in total for static / construction / SPJ tasks, namely one inline sample plus at least two attached sample groups under `down/`
+- by generic default, use at least three public sample groups in total for static / construction / SPJ tasks, namely one inline sample plus at least two attached sample groups under `down/`; if local `statement_style.sample_policy` overrides this, follow the local config
 - if the task is denser, multi-test, or not well represented by one tiny example, prefer at least four public sample groups in total
 - for multi-test input, an attached sample may deliberately bundle many internal cases; if so, state clearly how those internal cases correspond to public test points
 - attached samples are public-facing examples, not disguised hidden tests
@@ -119,7 +119,7 @@ Rules:
 
 ## Interactive And Communication Statement Shape
 
-`P10786` is the main style anchor here.
+Use recent Chinese OI finals-style interactive and communication statements as the public style anchor unless local configuration names a different anchor.
 
 Interactive or communication statements in finals usually make these items explicit:
 

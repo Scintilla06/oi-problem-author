@@ -1,0 +1,84 @@
+# oi-problem-author local style configuration template.
+# Copy this file to one of:
+#   - ~/.config/oi-problem-author/style.yaml
+#   - ./.oi-problem-author.yaml inside a project/workspace
+# or set OPA_STYLE_CONFIG=/path/to/your/style.yaml.
+#
+# Keep private local paths and personal examples in your local copy only.
+
+output:
+  # Where scripts/init_problem_package.py creates packages when --path is omitted.
+  # Environment variable OPA_OUTPUT_ROOT overrides this for the script.
+  root: "~/oi-problem-packages"
+
+positioning:
+  contest_flavor: "NOIP/联合省选"
+  task_type_default: "static"
+  background_policy: "background-free"
+
+statement_style:
+  language: "zh-CN"
+  structure:
+    - "题目描述"
+    - "输入格式"
+    - "输出格式"
+    - "样例"
+    - "样例解释"
+    - "数据范围"
+  math_style:
+    inline_short_formulas: true
+    avoid_backticked_math: true
+    avoid_chinese_inside_math: true
+  sample_policy:
+    minimum_public_sample_groups_static: 3
+    use_down_for_attached_samples: true
+    require_sample_audit: true
+
+code_style:
+  language_standard: "C++17"
+  # Replace these with your own stable style traits.
+  header: |
+    #include <bits/stdc++.h>
+
+    using namespace std;
+  indentation: "2 spaces"
+  braces: "same line"
+  io: "choose the simplest correct input method unless performance or interaction requires otherwise"
+  naming: "short contest-oriented names are acceptable; follow the user's provided samples when available"
+  data_layout: "globals and helper functions are acceptable for contest code"
+  comments: "low comment density in submitted solutions"
+  optional_traits: []
+  do_not_imitate:
+    - "debug-only macros unless intentionally kept in the user's style"
+    - "third-party template code unless explicitly selected"
+  sample_sources:
+    # Optional private paths or notes for the local user. Do not commit filled values.
+    # - "~/private-oi-archive/accepted/example.cpp"
+    []
+
+editorial_style:
+  language: "zh-CN"
+  prose: "reasoning-first concise derivation"
+  headings: "minimal; prefer prose over rigid numbered outlines"
+  formulas: "inline short formulas; display only long recurrences or transformations"
+  scope: "official solution only; keep wrong-solution and scoring analysis in reports"
+  forbidden:
+    - "unnecessary cross-problem references"
+    - "large bullet lists in the official editorial"
+    - "implementation notes unless explicitly requested"
+
+scoring:
+  scoring_model: "equal-score test points"
+  minimum_test_points: 20
+  preferred_test_points:
+    - 20
+    - 25
+  total_score: 100
+  avoid_subtask_first_design: true
+
+validation:
+  compile_all_solutions: true
+  run_all_solutions_on_all_tests: true
+  require_score_matrix: true
+  require_std_complexity_audit: true
+  require_public_sample_audit: true

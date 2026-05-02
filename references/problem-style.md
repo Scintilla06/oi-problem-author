@@ -29,7 +29,7 @@ Stable traits across recent finals:
 
 ## Formal-Without-Background Rewrite Rules
 
-When converting an official-style task to the user's preferred format:
+When converting an official-style task to the active format requested by the user or local config:
 
 - replace story entities with mathematical objects directly
 - replace actions with operations

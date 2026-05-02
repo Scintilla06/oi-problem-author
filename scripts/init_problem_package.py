@@ -4,10 +4,16 @@
 from __future__ import annotations
 
 import argparse
+import os
 from pathlib import Path
 
 
-DEFAULT_BASE = Path.home() / "oi-problem-packages"
+def default_base() -> Path:
+    """Return the configured package root without reading private repository files."""
+    env_root = os.environ.get("OPA_OUTPUT_ROOT")
+    if env_root:
+        return Path(env_root).expanduser()
+    return Path.home() / "oi-problem-packages"
 
 
 COMMON_DIRS = [
@@ -202,8 +208,8 @@ def main() -> int:
     parser.add_argument("name", help="Package directory name")
     parser.add_argument(
         "--path",
-        default=str(DEFAULT_BASE),
-        help="Base directory that will contain the package",
+        default=None,
+        help="Base directory that will contain the package. Defaults to OPA_OUTPUT_ROOT or ~/oi-problem-packages.",
     )
     parser.add_argument(
         "--task-type",
@@ -213,7 +219,8 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    root = (Path(args.path).expanduser().resolve() / args.name).resolve()
+    base = Path(args.path).expanduser() if args.path else default_base()
+    root = (base.resolve() / args.name).resolve()
     root.mkdir(parents=True, exist_ok=True)
 
     created: list[str] = []
