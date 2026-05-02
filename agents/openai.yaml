@@ -1,0 +1,4 @@
+interface:
+  display_name: "OI Problem Author"
+  short_description: "Generate formal Chinese OI packages with strict validation."
+  default_prompt: "Use $oi-problem-author to turn the provided idea or statement into a complete formal Chinese OI package under the default OI/Problems/opa root, with a background-free statement, all public sample groups mirrored under down/ with one common prefix, no cross-problem references in the editorial, and fail-closed validation that the generated statement, editorial, and standard solution all match the locked input semantics and complexity."
